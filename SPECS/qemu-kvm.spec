@@ -106,7 +106,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.10.0
-Release: 21%{?dist}
+Release: 21%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -1015,6 +1015,40 @@ Patch429: kvm-spapr-add-missing-break-in-h_get_cpu_characteristics.patch
 Patch430: kvm-vfio-pci-Add-option-to-disable-GeForce-quirks.patch
 # For bz#1508330 - Interrupt latency issues with vGPU on KVM hypervisor.
 Patch431: kvm-Disable-GeForce-quirks-in-vfio-pci-for-RHEL-machines.patch
+# For bz#1554930 - incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z]
+Patch432: kvm-memory-inline-some-performance-sensitive-accessors.patch
+# For bz#1554930 - incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z]
+Patch433: kvm-address_space_write-address_space_to_flatview-needs-.patch
+# For bz#1554930 - incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z]
+Patch434: kvm-address_space_read-address_space_to_flatview-needs-R.patch
+# For bz#1554930 - incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z]
+Patch435: kvm-address_space_access_valid-address_space_to_flatview.patch
+# For bz#1554930 - incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z]
+Patch436: kvm-address_space_map-address_space_to_flatview-needs-RC.patch
+# For bz#1554930 - incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z]
+Patch437: kvm-address_space_rw-address_space_to_flatview-needs-RCU.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch438: kvm-ppc-spapr-caps-Change-migration-macro-to-take-full-s.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch439: kvm-ppc-spapr-caps-Disallow-setting-workaround-for-spapr.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch440: kvm-target-ppc-Check-mask-when-setting-cap_ppc_safe_indi.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch441: kvm-ppc-spapr-caps-Add-support-for-custom-spapr_capabili.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch442: kvm-ppc-spapr-caps-Convert-cap-cfpc-to-custom-spapr-cap.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch443: kvm-ppc-spapr-caps-Convert-cap-sbbc-to-custom-spapr-cap.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch444: kvm-ppc-spapr-caps-Convert-cap-ibs-to-custom-spapr-cap.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch445: kvm-ppc-spapr-caps-Define-the-pseries-2.12-sxxm-machine-.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch446: kvm-redhat-Define-the-pseries-rhel7.5-sxxm-machine-type.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch447: kvm-redhat-Define-the-pseries-rhel7.4-sxxm-machine-type.patch
+# For bz#1554957 - [CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z]
+Patch448: kvm-redhat-Define-the-pseries-rhel7.3-sxxm-machine-type.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -1623,6 +1657,23 @@ cp %{SOURCE29} pc-bios
 %patch429 -p1
 %patch430 -p1
 %patch431 -p1
+%patch432 -p1
+%patch433 -p1
+%patch434 -p1
+%patch435 -p1
+%patch436 -p1
+%patch437 -p1
+%patch438 -p1
+%patch439 -p1
+%patch440 -p1
+%patch441 -p1
+%patch442 -p1
+%patch443 -p1
+%patch444 -p1
+%patch445 -p1
+%patch446 -p1
+%patch447 -p1
+%patch448 -p1
 
 # for tscdeadline_latency.flat
 %ifarch x86_64
@@ -2121,6 +2172,29 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Wed Mar 14 2018 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-21.el7_5.1
+- kvm-memory-inline-some-performance-sensitive-accessors.patch [bz#1554930]
+- kvm-address_space_write-address_space_to_flatview-needs-.patch [bz#1554930]
+- kvm-address_space_read-address_space_to_flatview-needs-R.patch [bz#1554930]
+- kvm-address_space_access_valid-address_space_to_flatview.patch [bz#1554930]
+- kvm-address_space_map-address_space_to_flatview-needs-RC.patch [bz#1554930]
+- kvm-address_space_rw-address_space_to_flatview-needs-RCU.patch [bz#1554930]
+- kvm-ppc-spapr-caps-Change-migration-macro-to-take-full-s.patch [bz#1554957]
+- kvm-ppc-spapr-caps-Disallow-setting-workaround-for-spapr.patch [bz#1554957]
+- kvm-target-ppc-Check-mask-when-setting-cap_ppc_safe_indi.patch [bz#1554957]
+- kvm-ppc-spapr-caps-Add-support-for-custom-spapr_capabili.patch [bz#1554957]
+- kvm-ppc-spapr-caps-Convert-cap-cfpc-to-custom-spapr-cap.patch [bz#1554957]
+- kvm-ppc-spapr-caps-Convert-cap-sbbc-to-custom-spapr-cap.patch [bz#1554957]
+- kvm-ppc-spapr-caps-Convert-cap-ibs-to-custom-spapr-cap.patch [bz#1554957]
+- kvm-ppc-spapr-caps-Define-the-pseries-2.12-sxxm-machine-.patch [bz#1554957]
+- kvm-redhat-Define-the-pseries-rhel7.5-sxxm-machine-type.patch [bz#1554957]
+- kvm-redhat-Define-the-pseries-rhel7.4-sxxm-machine-type.patch [bz#1554957]
+- kvm-redhat-Define-the-pseries-rhel7.3-sxxm-machine-type.patch [bz#1554957]
+- Resolves: bz#1554930
+  (incorrect locking (possible use-after-free) with bug 1481593 fix [rhel-7.5.z])
+- Resolves: bz#1554957
+  ([CVE-2017-5754] Variant3: POWER {qemu-kvm-ma} Add machine type variants [rhel-7.5.z])
+
 * Tue Feb 20 2018 Miroslav Rezanina <mrezanin@redhat.com> - 2.10.0-21.el7
 - kvm-migration-Recover-block-devices-if-failure-in-device.patch [bz#1538494]
 - kvm-migration-savevm.c-set-MAX_VM_CMD_PACKAGED_SIZE-to-1.patch [bz#1540003]
