@@ -106,7 +106,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.10.0
-Release: 21%{?dist}.2
+Release: 21%{?dist}.3
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -1057,6 +1057,12 @@ Patch450: kvm-iotests-Add-regression-test-for-commit-base-locking.patch
 Patch451: kvm-vga-add-ram_addr_t-cast.patch
 # For bz#1566878 - CVE-2018-7858 qemu-kvm-ma: Qemu: cirrus: OOB access when updating vga display [rhel-7] [rhel-7.5.z]
 Patch452: kvm-vga-fix-region-calculation.patch
+# For bz#1593193 - Pegas1.1 - SCSI pass-thru of aacraid RAID1 is inaccessible (qemu-kvm-ma) [rhel-7.5.z]
+Patch453: kvm-scsi-disk-allow-customizing-the-SCSI-version.patch
+# For bz#1593193 - Pegas1.1 - SCSI pass-thru of aacraid RAID1 is inaccessible (qemu-kvm-ma) [rhel-7.5.z]
+Patch454: kvm-hw-scsi-support-SCSI-2-passthrough-without-PI.patch
+# For bz#1596553 - RHEL-Alt-7.5 - qemu has error during migration of larger guests [rhel-7.5.z]
+Patch455: kvm-s390x-fix-storage-attributes-migration-for-non-small.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -1686,6 +1692,9 @@ cp %{SOURCE29} pc-bios
 %patch450 -p1
 %patch451 -p1
 %patch452 -p1
+%patch453 -p1
+%patch454 -p1
+%patch455 -p1
 
 # for tscdeadline_latency.flat
 %ifarch x86_64
@@ -2184,6 +2193,15 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Mon Jul 02 2018 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-21.el7_5.3
+- kvm-scsi-disk-allow-customizing-the-SCSI-version.patch [bz#1593193]
+- kvm-hw-scsi-support-SCSI-2-passthrough-without-PI.patch [bz#1593193]
+- kvm-s390x-fix-storage-attributes-migration-for-non-small.patch [bz#1596553]
+- Resolves: bz#1593193
+  (Pegas1.1 - SCSI pass-thru of aacraid RAID1 is inaccessible (qemu-kvm-ma) [rhel-7.5.z])
+- Resolves: bz#1596553
+  (RHEL-Alt-7.5 - qemu has error during migration of larger guests [rhel-7.5.z])
+
 * Fri Apr 13 2018 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-21.el7_5.2
 - kvm-block-Fix-flags-in-reopen-queue.patch [bz#1557206]
 - kvm-iotests-Add-regression-test-for-commit-base-locking.patch [bz#1557206]
