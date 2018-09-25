@@ -106,7 +106,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.10.0
-Release: 21%{?dist}.3
+Release: 21%{?dist}.4
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2+ and LGPLv2+ and BSD
@@ -1063,6 +1063,12 @@ Patch453: kvm-scsi-disk-allow-customizing-the-SCSI-version.patch
 Patch454: kvm-hw-scsi-support-SCSI-2-passthrough-without-PI.patch
 # For bz#1596553 - RHEL-Alt-7.5 - qemu has error during migration of larger guests [rhel-7.5.z]
 Patch455: kvm-s390x-fix-storage-attributes-migration-for-non-small.patch
+# For bz#1586247 - CVE-2018-11806 qemu-kvm-ma: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z]
+Patch456: kvm-slirp-correct-size-computation-while-concatenating-m.patch
+# For bz#1586247 - CVE-2018-11806 qemu-kvm-ma: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z]
+Patch457: kvm-slirp-reformat-m_inc-routine.patch
+# For bz#1586247 - CVE-2018-11806 qemu-kvm-ma: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z]
+Patch458: kvm-slirp-Correct-size-check-in-m_inc.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -1695,6 +1701,9 @@ cp %{SOURCE29} pc-bios
 %patch453 -p1
 %patch454 -p1
 %patch455 -p1
+%patch456 -p1
+%patch457 -p1
+%patch458 -p1
 
 # for tscdeadline_latency.flat
 %ifarch x86_64
@@ -2193,6 +2202,13 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Tue Aug 21 2018 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-21.el7_5.4
+- kvm-slirp-correct-size-computation-while-concatenating-m.patch [bz#1586247]
+- kvm-slirp-reformat-m_inc-routine.patch [bz#1586247]
+- kvm-slirp-Correct-size-check-in-m_inc.patch [bz#1586247]
+- Resolves: bz#1586247
+  (CVE-2018-11806 qemu-kvm-ma: QEMU: slirp: heap buffer overflow while reassembling fragmented datagrams [rhel-7.5.z])
+
 * Mon Jul 02 2018 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-21.el7_5.3
 - kvm-scsi-disk-allow-customizing-the-SCSI-version.patch [bz#1593193]
 - kvm-hw-scsi-support-SCSI-2-passthrough-without-PI.patch [bz#1593193]
