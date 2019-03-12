@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 18%{?dist}
+Release: 18%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1114,6 +1114,35 @@ Patch478: kvm-test-bdrv-drain-Fix-outdated-comments.patch
 Patch479: kvm-block-Use-a-single-global-AioWait.patch
 # For bz#1618584 - block commit aborts with "Co-routine was already scheduled"
 Patch480: kvm-test-bdrv-drain-Test-draining-job-source-child-and-p.patch
+# For bz#1672919 - Trying to start a guest with hugetlbfs backing does not bail out so providing saying that hugetlbfs is not supported before actually trying to start the guest. [rhel-7.6.z]
+Patch481: kvm-s390x-refuse-to-start-guests-backed-by-hugetlbfs.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch482: kvm-s390x-tcg-avoid-overflows-in-time2tod-tod2time.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch483: kvm-s390x-kvm-pass-values-instead-of-pointers-to-kvm_s39.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch484: kvm-s390x-tod-factor-out-TOD-into-separate-device.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch485: kvm-s390x-tcg-drop-tod_basetime.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch486: kvm-s390x-tcg-properly-implement-the-TOD.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch487: kvm-s390x-tcg-SET-CLOCK-COMPARATOR-can-clear-CKC-interru.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch488: kvm-s390x-tcg-implement-SET-CLOCK.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch489: kvm-s390x-tcg-rearm-the-CKC-timer-during-migration.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch490: kvm-s390x-tcg-fix-locking-problem-with-tcg_s390_tod_upda.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch491: kvm-hw-s390x-Include-the-tod-qemu-also-for-builds-with-d.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch492: kvm-s390x-tod-Properly-stop-the-KVM-TOD-while-the-guest-.patch
+# For bz#1672920 - Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z]
+Patch493: kvm-hw-s390x-Fix-bad-mask-in-time2tod.patch
+# For bz#1667843 - RHEL-Alt-7.6 - Backport diag308 stable exception fix (qemu-kvm-ma)
+# For bz#1668424 - RHEL-Alt-7.6 - Backport diag308 stable exception fix (qemu-kvm-ma) [rhel-7.6.z]
+Patch494: kvm-s390x-Return-specification-exception-for-unimplement.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -1808,6 +1837,20 @@ ApplyOptionalPatch()
 %patch478 -p1
 %patch479 -p1
 %patch480 -p1
+%patch481 -p1
+%patch482 -p1
+%patch483 -p1
+%patch484 -p1
+%patch485 -p1
+%patch486 -p1
+%patch487 -p1
+%patch488 -p1
+%patch489 -p1
+%patch490 -p1
+%patch491 -p1
+%patch492 -p1
+%patch493 -p1
+%patch494 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -2328,6 +2371,28 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Wed Feb 06 2019 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.12.0-18.el7_6.2
+- kvm-s390x-refuse-to-start-guests-backed-by-hugetlbfs.patch [bz#1672919]
+- kvm-s390x-tcg-avoid-overflows-in-time2tod-tod2time.patch [bz#1672920]
+- kvm-s390x-kvm-pass-values-instead-of-pointers-to-kvm_s39.patch [bz#1672920]
+- kvm-s390x-tod-factor-out-TOD-into-separate-device.patch [bz#1672920]
+- kvm-s390x-tcg-drop-tod_basetime.patch [bz#1672920]
+- kvm-s390x-tcg-properly-implement-the-TOD.patch [bz#1672920]
+- kvm-s390x-tcg-SET-CLOCK-COMPARATOR-can-clear-CKC-interru.patch [bz#1672920]
+- kvm-s390x-tcg-implement-SET-CLOCK.patch [bz#1672920]
+- kvm-s390x-tcg-rearm-the-CKC-timer-during-migration.patch [bz#1672920]
+- kvm-s390x-tcg-fix-locking-problem-with-tcg_s390_tod_upda.patch [bz#1672920]
+- kvm-hw-s390x-Include-the-tod-qemu-also-for-builds-with-d.patch [bz#1672920]
+- kvm-s390x-tod-Properly-stop-the-KVM-TOD-while-the-guest-.patch [bz#1672920]
+- kvm-hw-s390x-Fix-bad-mask-in-time2tod.patch [bz#1672920]
+- kvm-s390x-Return-specification-exception-for-unimplement.patch [bz#1668424]
+- Resolves: bz#1668424
+  (RHEL-Alt-7.6 - Backport diag308 stable exception fix (qemu-kvm-ma) [rhel-7.6.z])
+- Resolves: bz#1672919
+  (Trying to start a guest with hugetlbfs backing does not bail out so providing saying that hugetlbfs is not supported before actually trying to start the guest. [rhel-7.6.z])
+- Resolves: bz#1672920
+  (Stress guest and stop it, then do live migration, guest hit call trace on destination end [rhel-7.6.z])
+
 * Fri Sep 21 2018 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-18.el7
 - kvm-test-bdrv-drain-Fix-outdated-comments.patch [bz#1618584]
 - kvm-block-Use-a-single-global-AioWait.patch [bz#1618584]
