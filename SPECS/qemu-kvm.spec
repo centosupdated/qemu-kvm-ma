@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 18%{?dist}.2
+Release: 18%{?dist}.4
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1143,6 +1143,10 @@ Patch493: kvm-hw-s390x-Fix-bad-mask-in-time2tod.patch
 # For bz#1667843 - RHEL-Alt-7.6 - Backport diag308 stable exception fix (qemu-kvm-ma)
 # For bz#1668424 - RHEL-Alt-7.6 - Backport diag308 stable exception fix (qemu-kvm-ma) [rhel-7.6.z]
 Patch494: kvm-s390x-Return-specification-exception-for-unimplement.patch
+# For bz#1693112 - CVE-2018-20815 qemu-kvm-ma: QEMU: device_tree: heap buffer overflow while loading device tree blob [rhel-7.6.z]
+Patch495: kvm-device_tree-Fix-integer-overflowing-in-load_device_t.patch
+# For bz#1720262 - RHEL-Alt-7.6 - QEMU toleration patch to ensure cpu detection in a nested KVM [rhel-7.6.z]
+Patch496: kvm-s390x-cpumodel-ignore-csske-for-expansion.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -1851,6 +1855,8 @@ ApplyOptionalPatch()
 %patch492 -p1
 %patch493 -p1
 %patch494 -p1
+%patch495 -p1
+%patch496 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -2371,6 +2377,15 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Sat Jun 22 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-18.el7_6.4
+- kvm-s390x-cpumodel-ignore-csske-for-expansion.patch [bz#1720262]
+- Resolves: bz#1720262
+
+* Fri May 17 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-18.el7_6.3
+- kvm-device_tree-Fix-integer-overflowing-in-load_device_t.patch [bz#1693112]
+- Resolves: bz#1693112
+  (CVE-2018-20815 qemu-kvm-ma: QEMU: device_tree: heap buffer overflow while loading device tree blob [rhel-7.6.z])
+
 * Wed Feb 06 2019 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.12.0-18.el7_6.2
 - kvm-s390x-refuse-to-start-guests-backed-by-hugetlbfs.patch [bz#1672919]
 - kvm-s390x-tcg-avoid-overflows-in-time2tod-tod2time.patch [bz#1672920]
