@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 33%{?dist}
+Release: 33%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1854,6 +1854,8 @@ Patch848: kvm-blockdev-fix-missed-target-unref-for-drive-backup.patch
 Patch849: kvm-vl-Fix-drive-blockdev-persistent-reservation-managem.patch
 # For bz#1608226 - [virtual-network][mq] prompt warning "qemu-kvm: unable to start vhost net: 14: falling back on userspace virtio" when boot with win8+ guests with multi-queue
 Patch850: kvm-vhost_net-don-t-set-backend-for-the-uninitialized-vi.patch
+# For bz#1735652 - CVE-2019-14378 qemu-kvm-ma: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.7.z]
+Patch851: kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2921,6 +2923,7 @@ ApplyOptionalPatch()
 %patch848 -p1
 %patch849 -p1
 %patch850 -p1
+%patch851 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3455,6 +3458,11 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Mon Aug 12 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-33.el7_7.1
+- kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch [bz#1735652]
+- Resolves: bz#1735652
+  (CVE-2019-14378 qemu-kvm-ma: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.7.z])
+
 * Thu Jun 20 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-33.el7
 - kvm-vhost_net-don-t-set-backend-for-the-uninitialized-vi.patch [bz#1608226]
 - Resolves: bz#1608226
