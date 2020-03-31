@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 33%{?dist}.1
+Release: 44%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1854,8 +1854,108 @@ Patch848: kvm-blockdev-fix-missed-target-unref-for-drive-backup.patch
 Patch849: kvm-vl-Fix-drive-blockdev-persistent-reservation-managem.patch
 # For bz#1608226 - [virtual-network][mq] prompt warning "qemu-kvm: unable to start vhost net: 14: falling back on userspace virtio" when boot with win8+ guests with multi-queue
 Patch850: kvm-vhost_net-don-t-set-backend-for-the-uninitialized-vi.patch
-# For bz#1735652 - CVE-2019-14378 qemu-kvm-ma: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.7.z]
+# For bz#1734753 - CVE-2019-14378 qemu-kvm-rhev: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.8]
+# For bz#1735653 - CVE-2019-14378 qemu-kvm-ma: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.8]
 Patch851: kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch852: kvm-i386-Add-new-MSR-indices-for-IA32_PRED_CMD-and-IA32_.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch853: kvm-i386-Add-CPUID-bit-and-feature-words-for-IA32_ARCH_C.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch854: kvm-Add-support-to-KVM_GET_MSR_FEATURE_INDEX_LIST-an.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch855: kvm-x86-Data-structure-changes-to-support-MSR-based-feat.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch856: kvm-x86-define-a-new-MSR-based-feature-word-FEATURE_WORD.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch857: kvm-Use-KVM_GET_MSR_INDEX_LIST-for-MSR_IA32_ARCH_CAP.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch858: kvm-i386-kvm-Disable-arch_capabilities-if-MSR-can-t-be-s.patch
+# For bz#1709972 - [Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev
+Patch859: kvm-i386-Make-arch_capabilities-migratable.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch860: kvm-block-Remove-error-messages-in-bdrv_make_zero.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch861: kvm-block-Add-BDRV_REQ_NO_FALLBACK.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch862: kvm-block-Advertise-BDRV_REQ_NO_FALLBACK-in-filter-drive.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch863: kvm-file-posix-Fix-write_zeroes-with-unmap-on-block-devi.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch864: kvm-file-posix-Factor-out-raw_thread_pool_submit.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch865: kvm-file-posix-Avoid-aio_worker-for-QEMU_AIO_WRITE_ZEROE.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch866: kvm-file-posix-Support-BDRV_REQ_NO_FALLBACK-for-zero-wri.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch867: kvm-qemu-img-Use-BDRV_REQ_NO_FALLBACK-for-pre-zeroing.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch868: kvm-qemu-io-Add-write-n-for-BDRV_REQ_NO_FALLBACK.patch
+# For bz#1712704 - CVE-2019-12155 qemu-kvm-rhev: QEMU: qxl: null pointer dereference while releasing spice resources [rhel-7]
+Patch869: kvm-qxl-check-release-info-object.patch
+# For bz#1721522 - ccid: Fix incorrect dwProtocol advertisement of T=0
+Patch870: kvm-ccid-Fix-dwProtocols-advertisement-of-T-0.patch
+# For bz#1673546 - QEMU gets stuck on resume/cont call from libvirt
+Patch871: kvm-vl-add-qemu_add_vm_change_state_handler_prio.patch
+# For bz#1673546 - QEMU gets stuck on resume/cont call from libvirt
+Patch872: kvm-qdev-add-qdev_add_vm_change_state_handler.patch
+# For bz#1673546 - QEMU gets stuck on resume/cont call from libvirt
+Patch873: kvm-virtio-scsi-restart-DMA-after-iothread.patch
+# For bz#1711643 - qemu aborts in blockCommit: qemu-kvm: block.c:3486: bdrv_replace_node: Assertion `!({ _Static_assert(!(sizeof(*&from->in_flight) > 8), "not expecting: " "sizeof(*&from->in_flight) > ATOMIC_REG_SIZE"); __atomic_load_n(&from->in_flight, 0); })' failed.
+Patch874: kvm-block-Drain-source-node-in-bdrv_replace_node.patch
+# For bz#1749723 - CVE-2019-15890 qemu-kvm-ma: QEMU: Slirp: use-after-free during packet reassembly [rhel-7]
+Patch875: kvm-Using-ip_deq-after-m_free-might-read-pointers-from-a.patch
+# For bz#1746224 - qemu coredump: qemu-kvm: block/create.c:68: qmp_blockdev_create: Assertion `drv' failed
+Patch876: kvm-block-create-Do-not-abort-if-a-block-driver-is-not-a.patch
+# For bz#1743508 - ISST-LTE:RHV4.3 on RHEL7.6 kvm host:Power8:Tuleta-L:lotg7: call traces dumped on guest while performing guest migration (qemu-kvm-rhev)
+Patch877: kvm-migration-Do-not-re-read-the-clock-on-pre_save-in-ca.patch
+# For bz#1665256 - Live storage migration fails with: TimeoutError: Timed out during operation: cannot acquire state change lock (held by monitor=remoteDispatchConnectGetAllDomainStats) and the VM becomes 'Not Responding'
+Patch878: kvm-mirror-Confirm-we-re-quiesced-only-if-the-job-is-pau.patch
+# For bz#1734502 - qemu-kvm: backport cpuidle-haltpoll support
+Patch879: kvm-i386-halt-poll-control-MSR-support.patch
+# For bz#1716726 - [Intel 7.8 FEAT] MDS_NO exposure to guest - qemu-kvm-rhev
+Patch880: kvm-target-i386-add-MDS-NO-feature.patch
+# For bz#1743365 - qemu, qemu-img fail to detect alignment with XFS and Gluster/XFS on 4k block device
+Patch881: kvm-file-posix-Handle-undetectable-alignment.patch
+# For bz#1648622 - [v2v] Migration performance regression
+Patch882: kvm-qemu-img-Enable-BDRV_REQ_MAY_UNMAP-in-convert.patch
+# For bz#1724048 - Fail to migrate a rhel6.10-mt7.6 guest with dimm device
+Patch883: kvm-usb-drop-unnecessary-usb_device_post_load-checks.patch
+# For bz#1638472 - [Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model
+Patch884: kvm-i386-Add-new-model-of-Cascadelake-Server.patch
+# For bz#1638472 - [Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model
+Patch885: kvm-i386-Disable-OSPKE-on-Cascadelake-Server.patch
+# For bz#1638472 - [Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model
+Patch886: kvm-i386-remove-the-INTEL_PT-CPUID-bit-from-Cascadelake-.patch
+# For bz#1764120 - [Data plane]virtio_scsi_ctx_check: Assertion `blk_get_aio_context(d->conf.blk) == s->ctx' failed when unplug a device that running block stream on it
+Patch887: kvm-virtio-scsi-fixed-virtio_scsi_ctx_check-failed-when-.patch
+# For bz#1775251 - qemu-kvm crashes when Windows VM is migrated with multiqueue
+Patch888: kvm-vhost-fix-vhost_log-size-overflow-during-migration.patch
+# For bz#1639098 - After host update, older windows clients have large time drift
+Patch889: kvm-mc146818rtc-fix-timer-interrupt-reinjection.patch
+# For bz#1639098 - After host update, older windows clients have large time drift
+Patch890: kvm-Revert-mc146818rtc-fix-timer-interrupt-reinjection.patch
+# For bz#1639098 - After host update, older windows clients have large time drift
+Patch891: kvm-mc146818rtc-fix-timer-interrupt-reinjection-again.patch
+# For bz#1779530 - CVE-2019-11135 qemu-kvm-rhev: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-7.8]
+Patch892: kvm-target-i386-Export-TAA_NO-bit-to-guests.patch
+# For bz#1779530 - CVE-2019-11135 qemu-kvm-rhev: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-7.8]
+Patch893: kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch
+# For bz#1791563 - CVE-2020-7039 qemu-kvm-rhev: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+# For bz#1791570 - CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+Patch894: kvm-tcp_emu-Fix-oob-access.patch
+# For bz#1791563 - CVE-2020-7039 qemu-kvm-rhev: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+# For bz#1791570 - CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+Patch895: kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch
+# For bz#1791563 - CVE-2020-7039 qemu-kvm-rhev: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+# For bz#1791570 - CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+Patch896: kvm-slirp-use-correct-size-while-emulating-commands.patch
+# For bz#1794499 - CVE-2020-1711 qemu-kvm-rhev: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+# For bz#1794505 - CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+Patch897: kvm-iscsi-Avoid-potential-for-get_status-overflow.patch
+# For bz#1794499 - CVE-2020-1711 qemu-kvm-rhev: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+# For bz#1794505 - CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+Patch898: kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -2924,6 +3024,53 @@ ApplyOptionalPatch()
 %patch849 -p1
 %patch850 -p1
 %patch851 -p1
+%patch852 -p1
+%patch853 -p1
+%patch854 -p1
+%patch855 -p1
+%patch856 -p1
+%patch857 -p1
+%patch858 -p1
+%patch859 -p1
+%patch860 -p1
+%patch861 -p1
+%patch862 -p1
+%patch863 -p1
+%patch864 -p1
+%patch865 -p1
+%patch866 -p1
+%patch867 -p1
+%patch868 -p1
+%patch869 -p1
+%patch870 -p1
+%patch871 -p1
+%patch872 -p1
+%patch873 -p1
+%patch874 -p1
+%patch875 -p1
+%patch876 -p1
+%patch877 -p1
+%patch878 -p1
+%patch879 -p1
+%patch880 -p1
+%patch881 -p1
+%patch882 -p1
+%patch883 -p1
+%patch884 -p1
+%patch885 -p1
+%patch886 -p1
+%patch887 -p1
+%patch888 -p1
+%patch889 -p1
+%patch890 -p1
+%patch891 -p1
+%patch892 -p1
+%patch893 -p1
+%patch894 -p1
+%patch895 -p1
+%patch896 -p1
+%patch897 -p1
+%patch898 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3271,20 +3418,6 @@ chmod 0644 $RPM_BUILD_ROOT%{_bindir}/qemu-keymap
 
 %check
 export DIFF=diff; make check V=1
-pushd tests/qemu-iotests
-%if %{rhev}
-./check -v -raw 001 002 003 004 008 009 010 011 012 021 025 032 033 045 048 052 063 077 101 104 106 113 120 132 140 143 145 147 152 157 159 160 162 170 184 194 205 208 218 222 226 227 232 233 236
-./check -v -qcow2 001 002 003 004 005 007 008 009 010 011 012 017 018 019 020 021 022 024 025 027 029 031 032 033 034 035 036 037 038 039 042 043 046 047 048 049 050 052 053 054 056 062 063 065 066 068 069 072 073 074 080 082 085 086 087 089 090 091 095 096 097 098 102 103 104 105 107 108 110 111 114 117 120 126 127 130 132 133 134 137 140 141 142 143 144 145 147 150 152 156 157 158 159 162 165 170 174 177 179 184 187 188 189 190 191 194 195 196 198 202 203 204 205 206 208 209 214 216 217 218 222 223 226 227 232 233 236 242 246
-./check -v -luks 001 002 003 004 009 010 011 012 021 032 033 052 140 143 145 157 162 174 184 208 218 227 236
-./check -v -nbd 001 002 003 004 008 009 011 021 032 045 077 119 123 132 143 145 147 152 162 184 194 205 208 218 222 236
-# qemu-kvm-ma
-%else
-./check -v -raw 001 002 003 004 008 009 010 011 012 021 025 032 033 045 048 052 077 101 104 106 113 120 140 143 145 147 157 159 160 162 170 184 205 226 227 232 233 236
-./check -v -qcow2 001 002 003 004 005 007 008 009 010 011 012 017 018 019 020 021 022 024 025 027 029 031 032 033 034 035 036 037 038 039 042 043 046 047 048 049 050 051 051 053 054 057 058 061 062 063 065 066 068 069 072 073 074 082 086 087 089 090 091 097 098 102 103 104 105 107 108 110 111 114 117 120 126 130 133 134 137 140 143 145 147 150 157 158 162 165 170 174 177 179 184 187 188 189 190 195 196 198 202 203 204 205 206 209 214 216 217 223 226 227 232 233 236 242 246
-./check -v -luks 001 002 003 004 008 009 010 011 012 021 032 033 052 140 143 145 157 162 174 184 210 227 236
-./check -v -nbd 001 003 004 008 009 010 021 032 033 045 077 104 119 123 143 145 147 162 184 205 236
-%endif
-popd
 
 %post
 # load kvm modules now, so we can make sure no reboot is needed.
@@ -3458,10 +3591,123 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
-* Mon Aug 12 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-33.el7_7.1
-- kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch [bz#1735652]
-- Resolves: bz#1735652
-  (CVE-2019-14378 qemu-kvm-ma: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.7.z])
+* Wed Feb 05 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-44.el7
+- kvm-iscsi-Avoid-potential-for-get_status-overflow.patch [bz#1794505]
+- kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch [bz#1794505]
+- Resolves: bz#1794505
+  (CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8])
+
+* Thu Jan 23 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-43.el7
+- kvm-tcp_emu-Fix-oob-access.patch [bz#1791563 bz#1791570]
+- kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch [bz#1791570]
+- kvm-slirp-use-correct-size-while-emulating-commands.patch [bz#1791570]
+- Resolves: bz#1791570
+  (CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8])
+
+* Mon Jan 06 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-42.el7
+- kvm-target-i386-Export-TAA_NO-bit-to-guests.patch [bz#1779530]
+- kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch [bz#1779530]
+- Resolves: bz#1779530
+  (CVE-2019-11135 qemu-kvm-rhev: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-7.8])
+
+* Tue Dec 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-41.el7
+- kvm-mc146818rtc-fix-timer-interrupt-reinjection.patch [bz#1639098]
+- kvm-Revert-mc146818rtc-fix-timer-interrupt-reinjection.patch [bz#1639098]
+- kvm-mc146818rtc-fix-timer-interrupt-reinjection-again.patch [bz#1639098]
+- Resolves: bz#1639098
+  (After host update, older windows clients have large time drift)
+
+* Wed Dec 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-40.el7
+- kvm-vhost-fix-vhost_log-size-overflow-during-migration.patch [bz#1775251]
+- Resolves: bz#1775251
+  (qemu-kvm crashes when Windows VM is migrated with multiqueue)
+
+* Tue Dec 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-39.el7
+- kvm-virtio-scsi-fixed-virtio_scsi_ctx_check-failed-when-.patch [bz#1764120]
+- Resolves: bz#1764120
+  ([Data plane]virtio_scsi_ctx_check: Assertion `blk_get_aio_context(d->conf.blk) == s->ctx' failed when unplug a device that running block stream on it)
+
+* Tue Oct 15 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-38.el7
+- kvm-usb-drop-unnecessary-usb_device_post_load-checks.patch [bz#1724048]
+- kvm-i386-Add-new-model-of-Cascadelake-Server.patch [bz#1638472]
+- kvm-i386-Disable-OSPKE-on-Cascadelake-Server.patch [bz#1638472]
+- kvm-i386-remove-the-INTEL_PT-CPUID-bit-from-Cascadelake-.patch [bz#1638472]
+- Resolves: bz#1638472
+  ([Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model)
+- Resolves: bz#1724048
+  (Fail to migrate a rhel6.10-mt7.6 guest with dimm device)
+
+* Thu Sep 26 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-37.el7
+- kvm-i386-halt-poll-control-MSR-support.patch [bz#1734502]
+- kvm-target-i386-add-MDS-NO-feature.patch [bz#1716726]
+- kvm-file-posix-Handle-undetectable-alignment.patch [bz#1743365]
+- kvm-qemu-img-Enable-BDRV_REQ_MAY_UNMAP-in-convert.patch [bz#1648622]
+- Resolves: bz#1648622
+  ([v2v] Migration performance regression)
+- Resolves: bz#1716726
+  ([Intel 7.8 FEAT] MDS_NO exposure to guest - qemu-kvm-rhev)
+- Resolves: bz#1734502
+  (qemu-kvm: backport cpuidle-haltpoll support)
+- Resolves: bz#1743365
+  (qemu, qemu-img fail to detect alignment with XFS and Gluster/XFS on 4k block device)
+
+* Tue Sep 24 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-36.el7
+- kvm-Using-ip_deq-after-m_free-might-read-pointers-from-a.patch [bz#1749723]
+- kvm-block-create-Do-not-abort-if-a-block-driver-is-not-a.patch [bz#1746224]
+- kvm-migration-Do-not-re-read-the-clock-on-pre_save-in-ca.patch [bz#1743508]
+- kvm-mirror-Confirm-we-re-quiesced-only-if-the-job-is-pau.patch [bz#1665256]
+- Resolves: bz#1665256
+  (Live storage migration fails with: TimeoutError: Timed out during operation: cannot acquire state change lock (held by monitor=remoteDispatchConnectGetAllDomainStats) and the VM becomes 'Not Responding')
+- Resolves: bz#1743508
+  (ISST-LTE:RHV4.3 on RHEL7.6 kvm host:Power8:Tuleta-L:lotg7: call traces dumped on guest while performing guest migration (qemu-kvm-rhev))
+- Resolves: bz#1746224
+  (qemu coredump: qemu-kvm: block/create.c:68: qmp_blockdev_create: Assertion `drv' failed)
+- Resolves: bz#1749723
+  (CVE-2019-15890 qemu-kvm-ma: QEMU: Slirp: use-after-free during packet reassembly [rhel-7])
+
+* Tue Sep 17 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-35.el7
+- kvm-i386-Add-new-MSR-indices-for-IA32_PRED_CMD-and-IA32_.patch [bz#1709972]
+- kvm-i386-Add-CPUID-bit-and-feature-words-for-IA32_ARCH_C.patch [bz#1709972]
+- kvm-Add-support-to-KVM_GET_MSR_FEATURE_INDEX_LIST-an.patch [bz#1709972]
+- kvm-x86-Data-structure-changes-to-support-MSR-based-feat.patch [bz#1709972]
+- kvm-x86-define-a-new-MSR-based-feature-word-FEATURE_WORD.patch [bz#1709972]
+- kvm-Use-KVM_GET_MSR_INDEX_LIST-for-MSR_IA32_ARCH_CAP.patch [bz#1709972]
+- kvm-i386-kvm-Disable-arch_capabilities-if-MSR-can-t-be-s.patch [bz#1709972]
+- kvm-i386-Make-arch_capabilities-migratable.patch [bz#1709972]
+- kvm-block-Remove-error-messages-in-bdrv_make_zero.patch [bz#1648622]
+- kvm-block-Add-BDRV_REQ_NO_FALLBACK.patch [bz#1648622]
+- kvm-block-Advertise-BDRV_REQ_NO_FALLBACK-in-filter-drive.patch [bz#1648622]
+- kvm-file-posix-Fix-write_zeroes-with-unmap-on-block-devi.patch [bz#1648622]
+- kvm-file-posix-Factor-out-raw_thread_pool_submit.patch [bz#1648622]
+- kvm-file-posix-Avoid-aio_worker-for-QEMU_AIO_WRITE_ZEROE.patch [bz#1648622]
+- kvm-file-posix-Support-BDRV_REQ_NO_FALLBACK-for-zero-wri.patch [bz#1648622]
+- kvm-qemu-img-Use-BDRV_REQ_NO_FALLBACK-for-pre-zeroing.patch [bz#1648622]
+- kvm-qemu-io-Add-write-n-for-BDRV_REQ_NO_FALLBACK.patch [bz#1648622]
+- kvm-qxl-check-release-info-object.patch [bz#1712704]
+- kvm-ccid-Fix-dwProtocols-advertisement-of-T-0.patch [bz#1721522]
+- kvm-vl-add-qemu_add_vm_change_state_handler_prio.patch [bz#1673546]
+- kvm-qdev-add-qdev_add_vm_change_state_handler.patch [bz#1673546]
+- kvm-virtio-scsi-restart-DMA-after-iothread.patch [bz#1673546]
+- kvm-block-Drain-source-node-in-bdrv_replace_node.patch [bz#1711643]
+- Resolves: bz#1648622
+  ([v2v] Migration performance regression)
+- Resolves: bz#1673546
+  (QEMU gets stuck on resume/cont call from libvirt)
+- Resolves: bz#1709972
+  ([Intel 7.8 Bug] [KVM][CLX] CPUID_7_0_EDX_ARCH_CAPABILITIES is not enabled in VM qemu-kvm-rhev)
+- Resolves: bz#1711643
+  (qemu aborts in blockCommit: qemu-kvm: block.c:3486: bdrv_replace_node: Assertion `!({ _Static_assert(!(sizeof(*&from->in_flight) > 8), "not expecting: " "sizeof(*&from->in_flight) > ATOMIC_REG_SIZE"); __atomic_load_n(&from->in_flight, 0); })' failed.)
+- Resolves: bz#1712704
+  (CVE-2019-12155 qemu-kvm-rhev: QEMU: qxl: null pointer dereference while releasing spice resources [rhel-7])
+- Resolves: bz#1721522
+  (ccid: Fix incorrect dwProtocol advertisement of T=0)
+
+* Thu Sep 05 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-34.el7
+- kvm-Fix-heap-overflow-in-ip_reass-on-big-packet-input.patch [bz#1734753 bz#1735653]
+- Resolves: bz#1734753
+  (CVE-2019-14378 qemu-kvm-rhev: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.8])
+- Resolves: bz#1735653
+  (CVE-2019-14378 qemu-kvm-ma: QEMU: slirp: heap buffer overflow during packet reassembly [rhel-7.8])
 
 * Thu Jun 20 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-33.el7
 - kvm-vhost_net-don-t-set-backend-for-the-uninitialized-vi.patch [bz#1608226]
