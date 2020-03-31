@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 44%{?dist}
+Release: 44%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1956,6 +1956,10 @@ Patch897: kvm-iscsi-Avoid-potential-for-get_status-overflow.patch
 # For bz#1794499 - CVE-2020-1711 qemu-kvm-rhev: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
 # For bz#1794505 - CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
 Patch898: kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch
+# For bz#1798974 - CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
+Patch899: kvm-util-add-slirp_fmt-helpers.patch
+# For bz#1798974 - CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
+Patch900: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -3071,6 +3075,8 @@ ApplyOptionalPatch()
 %patch896 -p1
 %patch897 -p1
 %patch898 -p1
+%patch899 -p1
+%patch900 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3591,6 +3597,12 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.12.0-44.el7_8.1
+- kvm-util-add-slirp_fmt-helpers.patch [bz#1798974]
+- kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1798974]
+- Resolves: bz#1798974
+  (CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z])
+
 * Wed Feb 05 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-44.el7
 - kvm-iscsi-Avoid-potential-for-get_status-overflow.patch [bz#1794505]
 - kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch [bz#1794505]
