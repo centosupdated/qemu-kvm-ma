@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 37%{?dist}
+Release: 46%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1919,6 +1919,73 @@ Patch880: kvm-target-i386-add-MDS-NO-feature.patch
 Patch881: kvm-file-posix-Handle-undetectable-alignment.patch
 # For bz#1648622 - [v2v] Migration performance regression
 Patch882: kvm-qemu-img-Enable-BDRV_REQ_MAY_UNMAP-in-convert.patch
+# For bz#1724048 - Fail to migrate a rhel6.10-mt7.6 guest with dimm device
+Patch883: kvm-usb-drop-unnecessary-usb_device_post_load-checks.patch
+# For bz#1638472 - [Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model
+Patch884: kvm-i386-Add-new-model-of-Cascadelake-Server.patch
+# For bz#1638472 - [Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model
+Patch885: kvm-i386-Disable-OSPKE-on-Cascadelake-Server.patch
+# For bz#1638472 - [Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model
+Patch886: kvm-i386-remove-the-INTEL_PT-CPUID-bit-from-Cascadelake-.patch
+# For bz#1764120 - [Data plane]virtio_scsi_ctx_check: Assertion `blk_get_aio_context(d->conf.blk) == s->ctx' failed when unplug a device that running block stream on it
+Patch887: kvm-virtio-scsi-fixed-virtio_scsi_ctx_check-failed-when-.patch
+# For bz#1775251 - qemu-kvm crashes when Windows VM is migrated with multiqueue
+Patch888: kvm-vhost-fix-vhost_log-size-overflow-during-migration.patch
+# For bz#1639098 - After host update, older windows clients have large time drift
+Patch889: kvm-mc146818rtc-fix-timer-interrupt-reinjection.patch
+# For bz#1639098 - After host update, older windows clients have large time drift
+Patch890: kvm-Revert-mc146818rtc-fix-timer-interrupt-reinjection.patch
+# For bz#1639098 - After host update, older windows clients have large time drift
+Patch891: kvm-mc146818rtc-fix-timer-interrupt-reinjection-again.patch
+# For bz#1779530 - CVE-2019-11135 qemu-kvm-rhev: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-7.8]
+Patch892: kvm-target-i386-Export-TAA_NO-bit-to-guests.patch
+# For bz#1779530 - CVE-2019-11135 qemu-kvm-rhev: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-7.8]
+Patch893: kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch
+# For bz#1791563 - CVE-2020-7039 qemu-kvm-rhev: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+# For bz#1791570 - CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+Patch894: kvm-tcp_emu-Fix-oob-access.patch
+# For bz#1791563 - CVE-2020-7039 qemu-kvm-rhev: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+# For bz#1791570 - CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+Patch895: kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch
+# For bz#1791563 - CVE-2020-7039 qemu-kvm-rhev: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+# For bz#1791570 - CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8]
+Patch896: kvm-slirp-use-correct-size-while-emulating-commands.patch
+# For bz#1794499 - CVE-2020-1711 qemu-kvm-rhev: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+# For bz#1794505 - CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+Patch897: kvm-iscsi-Avoid-potential-for-get_status-overflow.patch
+# For bz#1794499 - CVE-2020-1711 qemu-kvm-rhev: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+# For bz#1794505 - CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8]
+Patch898: kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch
+# For bz#1798974 - CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
+Patch899: kvm-util-add-slirp_fmt-helpers.patch
+# For bz#1798974 - CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
+Patch900: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
+# For bz#1802216 - Add support for newer glusterfs
+Patch901: kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch
+# For bz#1802216 - Add support for newer glusterfs
+Patch902: kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch903: kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch904: kvm-target-i386-add-a-ucode-rev-property.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch905: kvm-target-i386-kvm-initialize-microcode-revision-from-K.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch906: kvm-target-i386-fix-TCG-UCODE_REV-access.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch907: kvm-target-i386-check-for-availability-of-MSR_IA32_UCODE.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch908: kvm-target-i386-enable-monitor-and-ucode-revision-with-c.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch909: kvm-clean-up-callback-when-del-virtqueue.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch910: kvm-virtio-add-ability-to-delete-vq-through-a-pointer.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch911: kvm-virtio-reset-region-cache-when-on-queue-deletion.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch912: kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch
+# For bz#1622976 - CVE-2018-15746 qemu-kvm-ma: Qemu: seccomp: blacklist is not applied to all threads [rhel-7]
+Patch913: kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -3018,6 +3085,37 @@ ApplyOptionalPatch()
 %patch880 -p1
 %patch881 -p1
 %patch882 -p1
+%patch883 -p1
+%patch884 -p1
+%patch885 -p1
+%patch886 -p1
+%patch887 -p1
+%patch888 -p1
+%patch889 -p1
+%patch890 -p1
+%patch891 -p1
+%patch892 -p1
+%patch893 -p1
+%patch894 -p1
+%patch895 -p1
+%patch896 -p1
+%patch897 -p1
+%patch898 -p1
+%patch899 -p1
+%patch900 -p1
+%patch901 -p1
+%patch902 -p1
+%patch903 -p1
+%patch904 -p1
+%patch905 -p1
+%patch906 -p1
+%patch907 -p1
+%patch908 -p1
+%patch909 -p1
+%patch910 -p1
+%patch911 -p1
+%patch912 -p1
+%patch913 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3538,6 +3636,83 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Tue Apr 07 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-46.el7
+- kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch [bz#1622976]
+- Resolves: bz#1622976
+  (CVE-2018-15746 qemu-kvm-ma: Qemu: seccomp: blacklist is not applied to all threads [rhel-7])
+
+* Tue Mar 17 2020 Jon Maloy <jmaloy@redhat.com> - 2.12.0-45.el7
+- kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch [bz#1802216]
+- kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch [bz#1802216]
+- kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch [bz#1791653]
+- kvm-target-i386-add-a-ucode-rev-property.patch [bz#1791653]
+- kvm-target-i386-kvm-initialize-microcode-revision-from-K.patch [bz#1791653]
+- kvm-target-i386-fix-TCG-UCODE_REV-access.patch [bz#1791653]
+- kvm-target-i386-check-for-availability-of-MSR_IA32_UCODE.patch [bz#1791653]
+- kvm-target-i386-enable-monitor-and-ucode-revision-with-c.patch [bz#1791653]
+- kvm-clean-up-callback-when-del-virtqueue.patch [bz#1721403]
+- kvm-virtio-add-ability-to-delete-vq-through-a-pointer.patch [bz#1721403]
+- kvm-virtio-reset-region-cache-when-on-queue-deletion.patch [bz#1721403]
+- kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch [bz#1721403]
+- Resolves: bz#1721403
+  (After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest)
+- Resolves: bz#1791653
+  (Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8)
+- Resolves: bz#1802216
+  (Add support for newer glusterfs)
+
+* Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-44.el7_8.1
+- kvm-util-add-slirp_fmt-helpers.patch [bz#1798974]
+- kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1798974]
+- Resolves: bz#1798974
+  (CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z])
+
+* Wed Feb 05 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-44.el7
+- kvm-iscsi-Avoid-potential-for-get_status-overflow.patch [bz#1794505]
+- kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch [bz#1794505]
+- Resolves: bz#1794505
+  (CVE-2020-1711 qemu-kvm-ma: QEMU: block: iscsi: OOB heap access via an unexpected response of iSCSI Server [rhel-7.8])
+
+* Thu Jan 23 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-43.el7
+- kvm-tcp_emu-Fix-oob-access.patch [bz#1791563 bz#1791570]
+- kvm-slirp-use-correct-size-while-emulating-IRC-commands.patch [bz#1791570]
+- kvm-slirp-use-correct-size-while-emulating-commands.patch [bz#1791570]
+- Resolves: bz#1791570
+  (CVE-2020-7039 qemu-kvm-ma: QEMU: slirp: OOB buffer access while emulating tcp protocols in tcp_emu() [rhel-7.8])
+
+* Mon Jan 06 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-42.el7
+- kvm-target-i386-Export-TAA_NO-bit-to-guests.patch [bz#1779530]
+- kvm-target-i386-add-support-for-MSR_IA32_TSX_CTRL.patch [bz#1779530]
+- Resolves: bz#1779530
+  (CVE-2019-11135 qemu-kvm-rhev: hw: TSX Transaction Asynchronous Abort (TAA) [rhel-7.8])
+
+* Tue Dec 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-41.el7
+- kvm-mc146818rtc-fix-timer-interrupt-reinjection.patch [bz#1639098]
+- kvm-Revert-mc146818rtc-fix-timer-interrupt-reinjection.patch [bz#1639098]
+- kvm-mc146818rtc-fix-timer-interrupt-reinjection-again.patch [bz#1639098]
+- Resolves: bz#1639098
+  (After host update, older windows clients have large time drift)
+
+* Wed Dec 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-40.el7
+- kvm-vhost-fix-vhost_log-size-overflow-during-migration.patch [bz#1775251]
+- Resolves: bz#1775251
+  (qemu-kvm crashes when Windows VM is migrated with multiqueue)
+
+* Tue Dec 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-39.el7
+- kvm-virtio-scsi-fixed-virtio_scsi_ctx_check-failed-when-.patch [bz#1764120]
+- Resolves: bz#1764120
+  ([Data plane]virtio_scsi_ctx_check: Assertion `blk_get_aio_context(d->conf.blk) == s->ctx' failed when unplug a device that running block stream on it)
+
+* Tue Oct 15 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-38.el7
+- kvm-usb-drop-unnecessary-usb_device_post_load-checks.patch [bz#1724048]
+- kvm-i386-Add-new-model-of-Cascadelake-Server.patch [bz#1638472]
+- kvm-i386-Disable-OSPKE-on-Cascadelake-Server.patch [bz#1638472]
+- kvm-i386-remove-the-INTEL_PT-CPUID-bit-from-Cascadelake-.patch [bz#1638472]
+- Resolves: bz#1638472
+  ([Intel 7.8 Feat] qemu-kvm-rhev Introduce Cascade Lake (CLX) cpu model)
+- Resolves: bz#1724048
+  (Fail to migrate a rhel6.10-mt7.6 guest with dimm device)
+
 * Thu Sep 26 2019 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-37.el7
 - kvm-i386-halt-poll-control-MSR-support.patch [bz#1734502]
 - kvm-target-i386-add-MDS-NO-feature.patch [bz#1716726]
@@ -5157,7 +5332,7 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 - Resolves: bz#1517051
   (POWER9 - Virt: QEMU: Migration of HPT guest on Radix host fails)
 
-* Tue Dec 05 2017 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-11.el7
+* Tue Dec 05 2017 Miroslav Rezanina <mrezanin@redhat.com> - 2.10.0-11.el7
 - kvm-qcow2-don-t-permit-changing-encryption-parameters.patch [bz#1406803]
 - kvm-qcow2-fix-image-corruption-after-committing-qcow2-im.patch [bz#1406803]
 - kvm-qemu-doc-Add-UUID-support-in-initiator-name.patch [bz#1494210]
