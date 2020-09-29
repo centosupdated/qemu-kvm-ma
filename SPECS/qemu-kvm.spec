@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 48%{?dist}
+Release: 48%{?dist}.1
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1992,6 +1992,10 @@ Patch914: kvm-file-posix-Use-max-transfer-length-segment-count-onl.patch
 Patch915: kvm-vnc-add-magic-cookie-to-VncState.patch
 # For bz#1810409 - CVE-2019-20382 qemu-kvm-rhev: QEMU: vnc: memory leakage upon disconnect [rhel-7]
 Patch916: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
+# For bz#1869706 - CVE-2020-14364 qemu-kvm-ma: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-7.9.z]
+Patch917: kvm-usb-fix-setup_len-init-CVE-2020-14364.patch
+# For bz#1837568 - CVE-2020-1983 qemu-kvm-ma: QEMU: slirp: use-after-free in ip_reass() function in ip_input.c [rhel-7]
+Patch918: kvm-Fix-use-afte-free-in-ip_reass-CVE-2020-1983.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -3125,6 +3129,8 @@ ApplyOptionalPatch()
 %patch914 -p1
 %patch915 -p1
 %patch916 -p1
+%patch917 -p1
+%patch918 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3645,6 +3651,11 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Mon Sep 14 2020 Jon Maloy <jmaloy@redhat.com> - ma-2.12.0-48.el7_9.1
+- kvm-usb-fix-setup_len-init-CVE-2020-14364.patch [bz#1869706]
+- Resolves: bz#1869706
+  (CVE-2020-14364 qemu-kvm-ma: QEMU: usb: out-of-bounds r/w access issue while processing usb packets [rhel-7.9.z])
+
 * Thu May 28 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-48.el7
 - kvm-vnc-add-magic-cookie-to-VncState.patch [bz#1810409]
 - kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch [bz#1810409]
