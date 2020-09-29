@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 44%{?dist}.1
+Release: 48%{?dist}
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1960,6 +1960,38 @@ Patch898: kvm-iscsi-Cap-block-count-from-GET-LBA-STATUS-CVE-2020-1.patch
 Patch899: kvm-util-add-slirp_fmt-helpers.patch
 # For bz#1798974 - CVE-2020-8608 qemu-kvm-ma: QEMU: Slirp: potential OOB access due to unsafe snprintf() usages [rhel-7.8.z]
 Patch900: kvm-tcp_emu-fix-unsafe-snprintf-usages.patch
+# For bz#1802216 - Add support for newer glusterfs
+Patch901: kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch
+# For bz#1802216 - Add support for newer glusterfs
+Patch902: kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch903: kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch904: kvm-target-i386-add-a-ucode-rev-property.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch905: kvm-target-i386-kvm-initialize-microcode-revision-from-K.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch906: kvm-target-i386-fix-TCG-UCODE_REV-access.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch907: kvm-target-i386-check-for-availability-of-MSR_IA32_UCODE.patch
+# For bz#1791653 - Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8
+Patch908: kvm-target-i386-enable-monitor-and-ucode-revision-with-c.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch909: kvm-clean-up-callback-when-del-virtqueue.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch910: kvm-virtio-add-ability-to-delete-vq-through-a-pointer.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch911: kvm-virtio-reset-region-cache-when-on-queue-deletion.patch
+# For bz#1721403 - After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest
+Patch912: kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch
+# For bz#1622976 - CVE-2018-15746 qemu-kvm-ma: Qemu: seccomp: blacklist is not applied to all threads [rhel-7]
+Patch913: kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch
+# For bz#1819253 - Fix overzealous I/O request splitting performance regression
+Patch914: kvm-file-posix-Use-max-transfer-length-segment-count-onl.patch
+# For bz#1810409 - CVE-2019-20382 qemu-kvm-rhev: QEMU: vnc: memory leakage upon disconnect [rhel-7]
+Patch915: kvm-vnc-add-magic-cookie-to-VncState.patch
+# For bz#1810409 - CVE-2019-20382 qemu-kvm-rhev: QEMU: vnc: memory leakage upon disconnect [rhel-7]
+Patch916: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -3077,6 +3109,22 @@ ApplyOptionalPatch()
 %patch898 -p1
 %patch899 -p1
 %patch900 -p1
+%patch901 -p1
+%patch902 -p1
+%patch903 -p1
+%patch904 -p1
+%patch905 -p1
+%patch906 -p1
+%patch907 -p1
+%patch908 -p1
+%patch909 -p1
+%patch910 -p1
+%patch911 -p1
+%patch912 -p1
+%patch913 -p1
+%patch914 -p1
+%patch915 -p1
+%patch916 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3597,7 +3645,43 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
-* Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.12.0-44.el7_8.1
+* Thu May 28 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-48.el7
+- kvm-vnc-add-magic-cookie-to-VncState.patch [bz#1810409]
+- kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch [bz#1810409]
+- Resolves: bz#1810409
+  (CVE-2019-20382 qemu-kvm-rhev: QEMU: vnc: memory leakage upon disconnect [rhel-7])
+
+* Mon Apr 27 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-47.el7
+- kvm-file-posix-Use-max-transfer-length-segment-count-onl.patch [bz#1819253]
+- Resolves: bz#1819253
+  (Fix overzealous I/O request splitting performance regression)
+
+* Tue Apr 07 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-46.el7
+- kvm-seccomp-set-the-seccomp-filter-to-all-threads.patch [bz#1622976]
+- Resolves: bz#1622976
+  (CVE-2018-15746 qemu-kvm-ma: Qemu: seccomp: blacklist is not applied to all threads [rhel-7])
+
+* Tue Mar 17 2020 Jon Maloy <jmaloy@redhat.com> - 2.12.0-45.el7
+- kvm-gluster-Handle-changed-glfs_ftruncate-signature.patch [bz#1802216]
+- kvm-gluster-the-glfs_io_cbk-callback-function-pointer-ad.patch [bz#1802216]
+- kvm-target-i386-kvm-initialize-feature-MSRs-very-early.patch [bz#1791653]
+- kvm-target-i386-add-a-ucode-rev-property.patch [bz#1791653]
+- kvm-target-i386-kvm-initialize-microcode-revision-from-K.patch [bz#1791653]
+- kvm-target-i386-fix-TCG-UCODE_REV-access.patch [bz#1791653]
+- kvm-target-i386-check-for-availability-of-MSR_IA32_UCODE.patch [bz#1791653]
+- kvm-target-i386-enable-monitor-and-ucode-revision-with-c.patch [bz#1791653]
+- kvm-clean-up-callback-when-del-virtqueue.patch [bz#1721403]
+- kvm-virtio-add-ability-to-delete-vq-through-a-pointer.patch [bz#1721403]
+- kvm-virtio-reset-region-cache-when-on-queue-deletion.patch [bz#1721403]
+- kvm-virtio-net-delete-also-control-queue-when-TX-RX-dele.patch [bz#1721403]
+- Resolves: bz#1721403
+  (After hot unplug virtio-net and vfio nic, hot plug vfio-pci device fails in Win2019 guest)
+- Resolves: bz#1791653
+  (Backport: Passthrough host CPU microcode version to KVM guest if using CPU passthrough to RHEL 7.7/7.8)
+- Resolves: bz#1802216
+  (Add support for newer glusterfs)
+
+* Wed Mar 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 2.12.0-44.el7_8.1
 - kvm-util-add-slirp_fmt-helpers.patch [bz#1798974]
 - kvm-tcp_emu-fix-unsafe-snprintf-usages.patch [bz#1798974]
 - Resolves: bz#1798974
@@ -5268,7 +5352,7 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 - Resolves: bz#1517051
   (POWER9 - Virt: QEMU: Migration of HPT guest on Radix host fails)
 
-* Tue Dec 05 2017 Miroslav Rezanina <mrezanin@redhat.com> - ma-2.10.0-11.el7
+* Tue Dec 05 2017 Miroslav Rezanina <mrezanin@redhat.com> - 2.10.0-11.el7
 - kvm-qcow2-don-t-permit-changing-encryption-parameters.patch [bz#1406803]
 - kvm-qcow2-fix-image-corruption-after-committing-qcow2-im.patch [bz#1406803]
 - kvm-qemu-doc-Add-UUID-support-in-initiator-name.patch [bz#1494210]
