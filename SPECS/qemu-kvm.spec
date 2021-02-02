@@ -108,7 +108,7 @@ Obsoletes: %1%{rhel_ma_suffix} < %{obsoletes_version2}                 \
 Summary: QEMU is a machine emulator and virtualizer
 Name: %{pkgname}%{?pkgsuffix}
 Version: 2.12.0
-Release: 48%{?dist}.1
+Release: 48%{?dist}.2
 # Epoch because we pushed a qemu-1.0 package. AIUI this can't ever be dropped
 Epoch: 10
 License: GPLv2 and GPLv2+ and CC-BY
@@ -1996,6 +1996,8 @@ Patch916: kvm-vnc-fix-memory-leak-when-vnc-disconnect.patch
 Patch917: kvm-usb-fix-setup_len-init-CVE-2020-14364.patch
 # For bz#1837568 - CVE-2020-1983 qemu-kvm-ma: QEMU: slirp: use-after-free in ip_reass() function in ip_input.c [rhel-7]
 Patch918: kvm-Fix-use-afte-free-in-ip_reass-CVE-2020-1983.patch
+# For bz#1860961 - CVE-2020-16092 qemu-kvm-ma: QEMU: reachable assertion failure in net_tx_pkt_add_raw_fragment() in hw/net/net_tx_pkt.c [rhel-7.9.z]
+Patch919: kvm-hw-net-net_tx_pkt-fix-assertion-failure-in-net_tx_pk.patch
 
 BuildRequires: zlib-devel
 BuildRequires: glib2-devel
@@ -3131,6 +3133,7 @@ ApplyOptionalPatch()
 %patch916 -p1
 %patch917 -p1
 %patch918 -p1
+%patch919 -p1
 
 # Fix executable permission for iotests
 chmod 755 $(ls tests/qemu-iotests/???)
@@ -3651,6 +3654,14 @@ useradd -r -u 107 -g qemu -G kvm -d / -s /sbin/nologin \
 %endif
 
 %changelog
+* Wed Nov 18 2020 Jon Maloy <jmaloy@redhat.com> - ma-2.12.0-48.el7_9.2
+- kvm-hw-net-net_tx_pkt-fix-assertion-failure-in-net_tx_pk.patch [bz#1860961]
+- kvm-Fix-use-afte-free-in-ip_reass-CVE-2020-1983.patch [bz#1837568]
+- Resolves: bz#1860961
+  (CVE-2020-16092 qemu-kvm-ma: QEMU: reachable assertion failure in net_tx_pkt_add_raw_fragment() in hw/net/net_tx_pkt.c [rhel-7.9.z])
+- Resolves: bz#1837568
+  (CVE-2020-1983 qemu-kvm-ma: QEMU: slirp: use-after-free in ip_reass() function in ip_input.c [rhel-7.9.z]
+
 * Mon Sep 14 2020 Jon Maloy <jmaloy@redhat.com> - ma-2.12.0-48.el7_9.1
 - kvm-usb-fix-setup_len-init-CVE-2020-14364.patch [bz#1869706]
 - Resolves: bz#1869706
